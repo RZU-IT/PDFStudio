@@ -1,10 +1,6 @@
-"""Construction d'une lettre de motivation en PDF (mise en page courrier classique).
-
-Réutilise les couleurs/polices de cvgen/config.py pour rester cohérent avec
-le CV, mais avec une mise en page simple à une colonne (pas de sidebar).
-"""
+"""Build a cover letter using the CV styles."""
 from reportlab.lib.colors import HexColor
-from reportlab.lib.enums import TA_JUSTIFY, TA_LEFT, TA_RIGHT
+from reportlab.lib.enums import TA_JUSTIFY, TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
@@ -42,8 +38,6 @@ def _styles():
 
 def build_letter_pdf(sender_lines, recipient_lines, date_str, objet, appel,
                       paragraphs, signature_name, output_path):
-    """sender_lines / recipient_lines : listes de lignes (str).
-    paragraphs : liste de paragraphes (str) du corps de la lettre."""
     styles = _styles()
     page_w, page_h = A4
     margin = 22 * mm

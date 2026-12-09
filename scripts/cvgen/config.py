@@ -1,8 +1,4 @@
-"""Limites et constantes de style pour le générateur de CV.
-
-Ces limites existent pour garantir un CV tenant sur une page et lisible.
-Elles sont volontairement centralisées ici pour être faciles à ajuster.
-"""
+"""Shared workbook limits and PDF styles."""
 
 MAX_EXPERIENCES = 5
 MAX_FORMATIONS = 4

@@ -1,11 +1,4 @@
-"""Construction du fichier Excel vierge (modèle) rempli par l'utilisateur.
-
-Utilisé à la fois par le script CLI `create_template.py` (racine du projet)
-et par le bouton « Créer un modèle Excel vierge » de l'application GUI.
-Les limites de saisie (validation Excel) reflètent celles appliquées côté
-générateur (cvgen/config.py) : l'Excel avertit tôt, mais c'est le générateur
-Python qui a le dernier mot (cvgen/excel_reader.py).
-"""
+"""Create the workbook template with input validation."""
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -232,7 +225,6 @@ def _build_table_sheet(wb, title, headers, col_widths, max_rows, char_limits,
 
 
 def create_template(out_path) -> Path:
-    """Construit le classeur modèle et l'enregistre à out_path. Renvoie le Path."""
     out_path = Path(out_path)
 
     wb = Workbook()

@@ -4,7 +4,7 @@ from pathlib import Path
 
 from PIL import Image as PILImage
 from reportlab.lib.colors import HexColor
-from reportlab.lib.enums import TA_LEFT, TA_RIGHT
+from reportlab.lib.enums import TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
@@ -20,9 +20,7 @@ from .pdf_text import text_paragraph
 
 
 class PdfOverflowError(Exception):
-    """Levée si le contenu ne tient pas sur une page malgré les limites
-    déjà appliquées côté Excel. Le message indique quelle colonne déborde
-    et de combien, pour guider la correction."""
+    """Content exceeds the single-page layout."""
 
 
 def _color(hexval):
@@ -226,9 +224,7 @@ def _measure_height(flowables, width):
 
 
 def build_pdf(data: CVData, output_path: str) -> list[str]:
-    """Génère le PDF. Renvoie une liste d'avertissements non bloquants
-    (ex: photo illisible). Lève PdfOverflowError si le contenu ne tient
-    pas sur une page."""
+    """Build one page; return warnings or raise PdfOverflowError."""
     warnings: list[str] = []
     styles = _styles(data)
 

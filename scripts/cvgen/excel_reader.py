@@ -318,9 +318,7 @@ def _read_decorations(wb, data: CVData, problems: list[str]):
 
 
 def load_and_validate(xlsx_path: str) -> CVData:
-    """Lit le fichier Excel, applique toutes les règles, et renvoie les
-    données prêtes pour la génération du PDF. Lève ValidationError si une
-    limite est dépassée ou si un champ obligatoire manque."""
+    """Read workbook fields; raise ValidationError for invalid input."""
     path = Path(xlsx_path)
     if not path.exists():
         raise ValidationError([f"Fichier introuvable : {xlsx_path}"])

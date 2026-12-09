@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="PDFStudio">
+<rect x="4" y="4" width="120" height="120" rx="24" fill="#191b20"/>
+<g fill="none" stroke="#efb58a" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="37,24 76,24 94,42 94,103 37,103" stroke-width="3"/>
+<polyline points="76,24 76,43 94,43" stroke-width="3"/>
+<polyline points="49,62 80,62" stroke-width="4"/>
+<polyline points="49,75 80,75" stroke-width="4"/>
+<polyline points="49,88 69,88" stroke-width="4"/>
+</g></svg>
